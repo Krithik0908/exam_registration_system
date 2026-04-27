@@ -1,0 +1,47 @@
+# Maven
+target/
+.m2/
+*.jar
+*.war
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+*.iml
+
+# Spring Boot
+.springBeans
+.classpath
+.project
+
+# Gradle
+build/
+.gradle/
+
+# Log files
+*.log
+logs/
+
+# Runtime data
+*.db
+*.sqlite
+
+# H2 Console
+h2.mv.db
+h2.trace.db
+
+# Environment variables
+.env
+.env.local
+
+# Node modules (if using npm)
+node_modules/
+
+# OS
+Thumbs.db
+.AppleDouble
+.LSOverride

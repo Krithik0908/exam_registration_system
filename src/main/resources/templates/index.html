@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Registration System</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-brand">
+                <h1>Exam Registration</h1>
+            </div>
+            <ul class="navbar-menu">
+                <li><a href="#features">Features</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a th:href="@{/login}" class="btn-login">Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h2>Welcome to the Exam Registration System</h2>
+            <p>Manage your exam registrations efficiently and effectively</p>
+            <a th:href="@{/login}" class="btn btn-primary">Get Started</a>
+        </div>
+    </section>
+
+    <section id="features" class="features">
+        <div class="container">
+            <h2>Key Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>Easy Registration</h3>
+                    <p>Register for exams with just a few clicks</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Course Management</h3>
+                    <p>View and manage available courses and exams</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Search & Filter</h3>
+                    <p>Find courses by semester, instructor, or keywords</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Secure Login</h3>
+                    <p>Your data is secure with our authentication system</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="container">
+            <h2>About Us</h2>
+            <p>Our Exam Registration System provides a seamless platform for students to register for exams and manage their academic schedules. Built with modern technology and user-friendly design.</p>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>&copy; 2026 Exam Registration System. All rights reserved.</p>
+    </footer>
+</body>
+</html>

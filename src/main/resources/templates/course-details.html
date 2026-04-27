@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Details - Exam Registration System</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container navbar-flex">
+            <div class="navbar-brand">
+                <h1>Exam Registration</h1>
+            </div>
+            <ul class="navbar-menu">
+                <li><span class="welcome-text" th:text="'Welcome, ' + ${user.firstName} + ' ' + ${user.lastName}"></span></li>
+                <li><a th:href="@{/logout}" class="btn-logout">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container course-detail-container">
+        <div class="back-button">
+            <a th:href="@{/dashboard}" class="btn btn-secondary">← Back to Dashboard</a>
+        </div>
+
+        <div th:if="${course}" class="course-detail-card">
+            <div class="course-detail-header">
+                <h1 th:text="${course.courseName}"></h1>
+                <span class="course-code" th:text="${course.courseCode}"></span>
+            </div>
+
+            <div class="course-detail-body">
+                <div class="detail-section">
+                    <h3>Course Information</h3>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <label>Semester:</label>
+                            <p th:text="${course.semester}"></p>
+                        </div>
+                        <div class="info-item">
+                            <label>Credits:</label>
+                            <p th:text="${course.credits}"></p>
+                        </div>
+                        <div class="info-item">
+                            <label>Instructor:</label>
+                            <p th:text="${course.instructor}"></p>
+                        </div>
+                        <div class="info-item">
+                            <label>Schedule:</label>
+                            <p th:text="${course.schedule}"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h3>Enrollment Details</h3>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <label>Location:</label>
+                            <p th:text="${course.location}"></p>
+                        </div>
+                        <div class="info-item">
+                            <label>Capacity:</label>
+                            <p th:text="${course.capacity}"></p>
+                        </div>
+                        <div class="info-item">
+                            <label>Currently Enrolled:</label>
+                            <p th:text="${course.enrolled}"></p>
+                        </div>
+                        <div class="info-item">
+                            <label>Available Seats:</label>
+                            <p th:text="${course.capacity - course.enrolled}"></p>
+                        </div>
+                    </div>
+                    <div class="progress-section">
+                        <label>Enrollment Progress:</label>
+                        <div class="progress-bar">
+                            <div class="progress-fill" th:style="'width: ' + ${{course.enrolled * 100 / course.capacity}} + '%'"></div>
+                        </div>
+                        <p class="progress-text" th:text="${course.enrolled} + ' out of ' + ${course.capacity} + ' students enrolled'"></p>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h3>Description</h3>
+                    <p th:text="${course.description}"></p>
+                </div>
+            </div>
+
+            <div class="course-detail-footer">
+                <div th:if="${course.enrolled < course.capacity}" class="action-buttons">
+                    <button class="btn btn-success btn-large">Register for Course</button>
+                    <a th:href="@{/dashboard}" class="btn btn-secondary">Browse More Courses</a>
+                </div>
+                <div th:if="${course.enrolled >= course.capacity}" class="action-buttons">
+                    <button class="btn btn-disabled btn-large" disabled>Course is Full</button>
+                    <a th:href="@{/dashboard}" class="btn btn-secondary">Back to Dashboard</a>
+                </div>
+            </div>
+        </div>
+
+        <div th:if="${course == null}" class="error-message">
+            <p>Course not found!</p>
+            <a th:href="@{/dashboard}" class="btn btn-primary">Back to Dashboard</a>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2026 Exam Registration System. All rights reserved.</p>
+    </footer>
+
+    <script th:src="@{/js/script.js}"></script>
+</body>
+</html>
